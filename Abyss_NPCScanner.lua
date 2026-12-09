@@ -1,33 +1,47 @@
--- ABYSS HUB | V0.1.0 | NPC Scanner
--- Read-only prototype for authorized Roblox Studio testing.
+-- ABYSS HUB | V0.1.1 | Studio NPC Scanner
+local RunService = game:GetService("RunService")
+if not RunService:IsStudio() then
+    warn("[ABYSS][ERROR] Studio test only")
+    return
+end
 local Players = game:GetService("Players")
+local CollectionService = game:GetService("CollectionService")
 local Workspace = game:GetService("Workspace")
-local player = Players.LocalPlayer
 local function log(category, message)
     print(string.format("[ABYSS][%s] %s", category, tostring(message)))
 end
-log("SYSTEM", "ABYSS HUB V0.1.0")
+log("SYSTEM", "ABYSS HUB V0.1.1")
+local player = Players.LocalPlayer
 if not player then
     log("ERROR", "LocalPlayer unavailable")
     return
 end
-local character = player.Character or player.CharacterAdded:Wait()
+local character = player.Character
+for i = 1, 40 do
+    if character then break end
+    task.wait(0.25)
+    character = player.Character
+end
+if not character then
+    log("ERROR", "Character timeout")
+    return
+end
 local root = character:WaitForChild("HumanoidRootPart", 10)
-if not root then
-    log("ERROR", "HumanoidRootPart unavailable")
+if not root or not root:IsA("BasePart") then
+    log("ERROR", "Invalid HumanoidRootPart")
     return
 end
 local results = {}
-for _, object in ipairs(Workspace:GetDescendants()) do
-    if object:IsA("Humanoid") and object.Health > 0 then
-        local model = object.Parent
-        if model and model:IsA("Model") and not Players:GetPlayerFromCharacter(model) then
-            local npcRoot = model:FindFirstChild("HumanoidRootPart")
-            if npcRoot and npcRoot:IsA("BasePart") then
-                local distance = (root.Position - npcRoot.Position).Magnitude
-                if distance <= 500 then
-                    table.insert(results, {name = model.Name, health = object.Health, maxHealth = object.MaxHealth, distance = distance})
-                end
+for _, model in ipairs(CollectionService:GetTagged("AbyssTestNPC")) do
+    if model:IsA("Model") and model:IsDescendantOf(Workspace)
+        and not Players:GetPlayerFromCharacter(model) then
+        local humanoid = model:FindFirstChildOfClass("Humanoid")
+        local npcRoot = model:FindFirstChild("HumanoidRootPart")
+        if humanoid and humanoid.Health > 0 and npcRoot and npcRoot:IsA("BasePart") then
+            local distance = (root.Position - npcRoot.Position).Magnitude
+            if distance <= 500 then
+                table.insert(results, {name = model.Name, health = humanoid.Health,
+                    maxHealth = humanoid.MaxHealth, distance = distance})
             end
         end
     end
