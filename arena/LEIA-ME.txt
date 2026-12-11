@@ -1,0 +1,18 @@
+ABYSS HUB v0.3.1 — OWNED ARENA TEST
+
+Use somente em uma experiência própria de teste. Não é um script para Delta ou King Legacy. Não usa executores, loaders externos ou remotes de terceiros. Crie um lugar Baseplate separado, sem versões anteriores do ABYSS instaladas.
+
+INSTALAÇÃO
+1. No Roblox Studio, crie um projeto Baseplate.
+2. Em ServerScriptService, crie um ModuleScript chamado exatamente AbyssArenaEngine. Substitua seu conteúdo pelo arquivo AbyssArenaEngine.lua.
+3. Em ServerScriptService, crie um Script chamado AbyssArena. Cole AbyssArena.server.lua.
+4. Em StarterPlayer > StarterPlayerScripts, crie um LocalScript chamado AbyssHub. Cole AbyssHub.client.lua.
+5. Clique Play. A interface abre no PlayerGui. Para testar fora do Studio, publique sua própria experiência e entre pelo cliente oficial.
+6. Caminhe até a plataforma ABYSS com marcador verde e seu nome, aproximadamente 32 studs na direção -Z do centro do mapa (primeiro jogador). Permaneça a até 13 studs do centro da plataforma.
+7. Abra Auto Farm e clique Start Auto Farm. A seleção inicial é Sword; Auto Next Quest está ON; Auto Skills e Resume estão OFF. Habilidades selecionadas Z/X/C/F ficam inativas até ligar Auto Skills. As alterações de configuração são aplicadas no próximo Start. Use Emergency Stop para parar.
+8. Confira HP do alvo, progresso, nível, Statistics e Logs. Os alvos Arena Recruit, Arena Guard e Arena Champion são exclusivos desta arena de teste. A progressão usa 20 XP por alvo e 40 XP extras por missão, 100 XP por nível. Os ataques são controlados pelo servidor, com intervalo de pelo menos 1 segundo. A seleção de arma define dano do modo de treino, não equipa uma Tool real. Habilidades acrescentam dano com cooldown, sem animações de combate específicas.
+9. Se sair da área, o motor para por padrão. Com Resume ON, pausa e retoma quando voltar vivo à estação; não força respawn nem move o personagem. Para encerrar a sessão, Emergency Stop ou fechar a interface. Não há salvamento entre sessões.
+
+MISC/DASHBOARD: os dados do perfil são fornecidos pelo servidor desta arena (Combat, Light, Katana como dados iniciais de teste). O nível de treino é publicado em ArenaLevel. Um integrador pode fornecer o perfil do projeto em AbyssPlayerProfile (Folder, SchemaVersion=1, Level, Sea, FightingStyle, Fruit, Sword e AvailableSwords). A seleção de arma no motor não muda a propriedade do equipamento. O catálogo de King Legacy foi preservado apenas como referência da versão anterior, não como missões executáveis nem validado novamente. Demo Mode é opcional e exclusivamente local.
+
+VALIDAÇÃO: execute texlua TestEngine.lua dentro da pasta arena. No Studio, teste com dois clientes e confirme isolamento, respawn, saída da estação, Resume ligado e desligado, Stop, Reset e Auto Next. Após publicar em privado, repita o roteiro no app oficial com duas contas autorizadas. A prévia web simula os fluxos.
