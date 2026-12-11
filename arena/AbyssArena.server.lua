@@ -27,7 +27,14 @@ local function spawnTarget(s)
  make('Part',m,{Name='HumanoidRootPart',Size=Vector3.new(2,2,1),Position=pos,Anchored=true,CanCollide=false,Transparency=1})
  make('Part',m,{Name='Torso',Size=Vector3.new(3,3,2),Position=pos,Anchored=true,CanCollide=false,Color=Color3.fromRGB(137,85,239)})
  make('Part',m,{Name='Head',Size=Vector3.new(2,1,1),Position=pos+Vector3.new(0,2,0),Anchored=true,CanCollide=false,Color=Color3.fromRGB(210,195,250)})
- s.hum=make('Humanoid',m,{RequiresNeck=false,MaxHealth=s.quest.hp,Health=s.quest.hp,DisplayName=s.quest.name,BreakJointsOnDeath=false})
+ local hum=Instance.new('Humanoid')
+ hum.RequiresNeck=false
+ hum.BreakJointsOnDeath=false
+ hum.DisplayName=s.quest.name
+ hum.MaxHealth=s.quest.hp
+ hum.Health=hum.MaxHealth
+ hum.Parent=m
+ s.hum=hum
 end
 local function add(p)
  if sessions[p] then return end
